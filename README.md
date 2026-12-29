@@ -65,20 +65,6 @@ Flex sensors 1-4 connect to the four analog inputs of the ADC.
 
 > Power the servos from their own supply rather than from the ESP8266, and connect all grounds together.
 
-## Getting started
-
-1. Install the [Arduino IDE](https://www.arduino.cc/en/software) and add ESP8266 board support through the Boards Manager. The `ESP8266WiFi`, `Servo` and `Wire` libraries come with it.
-2. Clone this repository:
-   ```bash
-   git clone https://github.com/Ashutosh-Sahu/Bionic-Hand.git
-   ```
-3. Change the `ssid` and `password` in **both** files. They must match.
-4. Upload `access_point_code.ino` to the hand-side board and power it on first.
-5. Upload `station_code.ino` to the glove-side board.
-6. Open the Serial Monitor at 115200 baud. The glove side prints `WiFi connected`, then each line it sends.
-
-The Arduino IDE needs each sketch in a folder with the same name. It offers to create the folder when you open the file.
-
 ## Calibration
 
 Every flex sensor and resistor pair reads differently, so the thresholds need tuning:
