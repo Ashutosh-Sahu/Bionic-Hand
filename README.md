@@ -87,7 +87,7 @@ Every flex sensor and resistor pair reads differently, so the thresholds need tu
 2. Note each finger's value when straight and when bent.
 3. Set the matching threshold in `access_point_code.ino` to a value between the two.
 
-Use the values shown in the `Sent:` lines, not raw ADC readings. `station_code.ino` trims the last character of the line before sending, so the fifth value arrives without its final digit.
+The first four values come from the 8-bit ADC (0-255), while the fifth comes from the ESP8266's 10-bit `A0` pin (0-1023), so its threshold is on a different scale.
 
 ## Current limitations
 

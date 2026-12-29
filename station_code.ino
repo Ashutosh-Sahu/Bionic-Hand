@@ -27,7 +27,9 @@ int readFlexSensor(int channel) {
   Wire.beginTransmission(0x48);
   Wire.write(0x40 + channel); 
   Wire.endTransmission();
-  Wire.requestFrom(0x48, 1);
+  // The first byte is the previous conversion, so discard it and keep the second
+  Wire.requestFrom(0x48, 2);
+  Wire.read();
   int value = Wire.read();
   return value;
 }
@@ -48,9 +50,6 @@ void loop() {
   }
   int sensorValue = analogRead(A0);
   String sensorData = sensorData1 + String(sensorValue) ;
-
-
-  sensorData = sensorData.substring(0, sensorData.length() - 1); 
 
   client.println(sensorData);
   Serial.println("Sent: " + sensorData);
